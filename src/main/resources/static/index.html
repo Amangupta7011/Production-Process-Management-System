@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production System Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    <div class="app-container glass-panel">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2>SysFlow</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" id="nav-new-part">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    New Part
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Factory Dashboard</h1>
+                <div class="user-profile">
+                    <span class="status-indicator"></span> System Online
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <h3>Total Parts</h3>
+                            <h2 id="stat-total-parts">0</h2>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <h3>In Production</h3>
+                            <h2 id="stat-in-production">0</h2>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <h3>Failed Quality</h3>
+                            <h2 id="stat-failed">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="list-section glass-panel">
+                        <div class="list-header">
+                            <h3>Active Parts Directory</h3>
+                            <button class="btn-primary" onclick="loadParts()">Refresh</button>
+                        </div>
+                        <div class="table-container">
+                            <table id="parts-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="parts-tbody">
+                                    <!-- Dynamic Content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- New Part Form View -->
+                <section id="view-new-part" class="view-section hidden">
+                    <div class="form-card glass-panel">
+                        <h3>Initialize Manufacturing Part</h3>
+                        <form id="form-add-part">
+                            <div class="form-group">
+                                <label for="part-name">Part Name</label>
+                                <input type="text" id="part-name" required placeholder="e.g. Titanium Thruster" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="part-desc">Description</label>
+                                <textarea id="part-desc" rows="3" placeholder="Specifications and details..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Create Profile</button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Action Modal -->
+    <div id="action-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3 id="modal-title">Take Action</h3>
+            <p id="modal-desc"></p>
+            
+            <div id="modal-stage-form" class="hidden">
+                <select id="stage-select">
+                    <option value="ASSEMBLY">ASSEMBLY</option>
+                    <option value="WELDING">WELDING</option>
+                    <option value="QUALITY_CHECK">QUALITY_CHECK</option>
+                </select>
+                <button class="btn-primary" onclick="submitStage()">Transition Stage</button>
+            </div>
+
+            <div id="modal-audit-form" class="hidden">
+                <select id="audit-result">
+                    <option value="PASS">PASS</option>
+                    <option value="FAIL">FAIL</option>
+                </select>
+                <input type="text" id="audit-remarks" placeholder="Inspector remarks...">
+                <button class="btn-primary" onclick="submitAudit()">Log Audit</button>
+            </div>
+            
+            <button class="btn-secondary" onclick="closeModal()" style="margin-top: 1rem; width: 100%;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
